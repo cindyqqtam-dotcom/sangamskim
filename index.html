@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SangamSkim v1.0 — Under-Boat Microplastic Collector | Conrad Challenge</title>
+  <meta name="description" content="SangamSkim v1.0 turns everyday wooden tourist boats on the Ganga River (Sangam, Prayagraj) into zero-electricity microplastic collectors." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">≈</span>
+        <span>SangamSkim <small>v1.0 • Conrad Challenge</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#problem">The Problem</a>
+        <a href="#solution">How It Works</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#competitors">Competitors</a>
+        <a href="#business">Business Plan</a>
+        <a href="#build" class="nav-cta">Build &amp; Sources</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Conrad Challenge Innovation • Ganga River (Prayagraj)</span>
+        <h1>Every Tourist Boat Becomes a River Cleaner.</h1>
+        <p class="lead">
+          <strong>SangamSkim v1.0</strong> is a low-cost, clip-on microplastic collector that attaches underneath wooden rowboats and small tourist boats at the Sangam—filtering the Ganga River with <strong>zero extra fuel</strong> and <strong>zero electricity</strong>.
+        </p>
+        <div class="btn-row">
+          <a href="#simulator" class="btn btn-primary">Try Live Simulator →</a>
+          <a href="#business" class="btn btn-ghost">See Business Plan</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><strong>&lt; 5 mm</strong><span>Microplastics targeted</span></div>
+          <div class="hstat"><strong>0 W</strong><span>No fuel or electricity</span></div>
+          <div class="hstat"><strong>&lt; 60 sec</strong><span>Tool-free filter swap</span></div>
+          <div class="hstat"><strong>~$18–$30</strong><span>DIY prototype cost</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-lightbox="blueprint_cutaway.jpg" title="Click to enlarge blueprint">
+        <img src="blueprint_cutaway.jpg" alt="SangamSkim v1.0 under-boat microplastic collector cutaway blueprint on a wooden tourist boat" />
+        <span class="zoom-hint">Click to zoom</span>
+      </div>
+    </div>
+  </header>
+
+  <svg class="wave-bottom" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0e7c7b" d="M0,0 C320,46 1120,0 1440,36 L1440,0 L0,0 Z"></path>
+  </svg>
+
+  <!-- Section 1: Problem / River Characterization -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">01 • River Characterization</span>
+        <h2>Inside the Ganga at Sangam, Prayagraj</h2>
+        <p>Before designing a filter, we characterized the exact plastic types, seasonal spikes, sediment loads, and organic fouling at our target river site.</p>
+      </div>
+
+      <div class="def-banner">
+        <strong>What are microplastics?</strong> Synthetic polymer particles measuring <strong>less than 5 mm in their longest dimension</strong>—including <em>primary</em> microplastics (microbeads, pellets) and <em>secondary</em> fragments breaking off larger debris, synthetic textiles, and packaging. At the Ganga River, they enter via untreated municipal sewage, urban runoff, industrial effluents, and mass cultural/religious gatherings <em>(Cole et al., 2011; Singh et al., 2025)</em>.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Polymer Composition at Sangam (Shukla, 2025)</h3>
+          <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Why density matters: buoyant <strong>PE &amp; PP</strong> float near the hull where tourist boats skim every day; biofouling can weigh even light plastics down into sediments.</p>
+          <div class="polymer-bars">
+            <div class="pbar-row">
+              <div class="pbar-meta"><span>Polyethylene (PE) — 45%</span><small>~0.91–0.97 g/cm³ • Floats</small></div>
+              <div class="pbar-track"><div class="pbar-fill" style="width:45%;background:#ef4444;"></div></div>
+            </div>
+            <div class="pbar-row">
+              <div class="pbar-meta"><span>Polypropylene (PP) — 30%</span><small>~0.85–0.92 g/cm³ • Floats</small></div>
+              <div class="pbar-track"><div class="pbar-fill" style="width:30%;background:#f59e0b;"></div></div>
+            </div>
+            <div class="pbar-row">
+              <div class="pbar-meta"><span>Polystyrene (PS) — 15%</span><small>Foam floats / Solid sinks (~1.04)</small></div>
+              <div class="pbar-track"><div class="pbar-fill" style="width:15%;background:#7c3aed;"></div></div>
+            </div>
+            <div class="pbar-row">
+              <div class="pbar-meta"><span>Other Polymers (~10%)</span><small>e.g., PET, PVC, Nylon (PA)</small></div>
+              <div class="pbar-track"><div class="pbar-fill" style="width:10%;background:#64748b;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Seasonal Spikes, Sediment &amp; Organic Load</h3>
+          <div class="season-compare">
+            <div class="sc-box">
+              <strong>185 ± 25</strong>
+              <span>particles/L • Pre-Monsoon</span>
+            </div>
+            <div class="sc-box" style="background:#e3f5f5;border-color:#9ee7e2;">
+              <strong>275 ± 30</strong>
+              <span>particles/L • Post-Monsoon</span>
+            </div>
+          </div>
+          <ul style="font-size:0.86rem;color:var(--muted);padding-left:18px;margin-bottom:0;">
+            <li><strong>Sediment sink:</strong> Post-monsoon riverbed sediment at Sangam reached <strong>1,200 ± 200 particles/kg</strong> <em>(Shukla, 2025)</em>.</li>
+            <li><strong>Two seasonal forces:</strong> Sangam spiked post-monsoon from urban runoff flushing, while some other Ganga stretches spike pre-monsoon due to low-flow reduced dilution.</li>
+            <li><strong>High monsoon silt (SSC):</strong> Total suspended matter rises into the <strong>hundreds to &gt;1,000 mg/L</strong> during peak monsoon discharge.</li>
+            <li><strong>Organic fouling:</strong> CPCB outdoor-bathing guideline is <strong>BOD ≤ 3.0 mg/L</strong>, yet Sangam frequently exceeds <strong>3.0–5.0 mg/L</strong>—accelerating biofilm ("plastisphere") growth and heavy-metal adsorption.</li>
+            <li><strong>Particle size &amp; shape:</strong> Across <code>50–250 µm</code>, <code>250–500 µm</code>, and <code>500 µm–5 mm</code> bins, fibers (textiles), fragments (packaging), and films (bags) dominate.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:26px 0 12px;">How River Data Shaped Our Engineering</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>River Parameter</th>
+              <th>What Happens in the Ganga</th>
+              <th>SangamSkim Design Response</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Particle size (&lt; 500 µm to 5 mm)</strong></td>
+              <td>Mix of larger flakes/films and fine textile fibers</td>
+              <td>Two-stage screen: <strong>5 mm guard</strong> + <strong>500 µm</strong> removable inner cartridge</td>
+            </tr>
+            <tr>
+              <td><strong>PE (45%), PP (30%), PS (15%)</strong></td>
+              <td>Mostly buoyant in upper layer unless biofouled</td>
+              <td>Surface-skimming intake mounted right under the tourist-boat hull waterline</td>
+            </tr>
+            <tr>
+              <td><strong>High monsoon SSC / silt</strong></td>
+              <td>Mud and sand quickly choke ultra-fine nets</td>
+              <td><strong>Spring-loaded bypass flap</strong> prevents heavy drag when blocked</td>
+            </tr>
+            <tr>
+              <td><strong>Seasonal &amp; festival spikes</strong></td>
+              <td>Post-monsoon runoff + Magh/Kumbh Mela crowds</td>
+              <td>Modular clip-on units scale instantly across more boats during peak months</td>
+            </tr>
+            <tr>
+              <td><strong>Organic load &amp; biofouling</strong></td>
+              <td>Algae slime coats submerged meshes fast</td>
+              <td>Quick-release stainless mesh cassette swaps &amp; rinses clean in <strong>&lt; 60 seconds</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Solution / Exploded View -->
+  <section class="section alt" id="solution">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">02 • Engineering Design</span>
+        <h2>Built for Real Wooden Boats &amp; Muddy Water</h2>
+        <p>SangamSkim borrows the best ideas from existing devices—and eliminates what stops them from working on everyday Sangam tourist rowboats.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card diagram-card">
+          <img src="blueprint_cutaway.jpg" data-lightbox="blueprint_cutaway.jpg" alt="Side cutaway blueprint of SangamSkim v1.0" />
+          <div class="diagram-caption"><strong>Side Cutaway Blueprint:</strong> Water enters at 2–3 knots, flowers/bags slide under the 5 mm guard, 500 µm mesh traps microplastics, and the top bypass opens if clogged. <em>(Click to enlarge)</em></div>
+        </div>
+        <div class="card diagram-card">
+          <img src="exploded_view.jpg" data-lightbox="exploded_view.jpg" alt="Exploded view CAD of SangamSkim v1.0 parts 1 through 6" />
+          <div class="diagram-caption"><strong>Exploded-View CAD (Parts 1–6):</strong> Modular recycled HDPE shell, stainless fasteners, slide-out teal filter cassette, spring bypass flap, and clip-on QR Eco-Boat badge. <em>(Click to enlarge)</em></div>
+        </div>
+      </div>
+
+      <div class="parts-grid">
+        <div class="part-card"><div class="part-num">1</div><div><h4>Quick-Release Clamp &amp; Hinge</h4><p>Padded C-clamp fits wooden boat rails or small motors—no drilling. One pin flips the unit up over shallow sandy banks.</p></div></div>
+        <div class="part-card"><div class="part-num">2</div><div><h4>Streamlined Hydrodynamic Shell</h4><p>25 × 12 cm intake, 45 cm length, tapered exit diffuser keeps rowing drag minimal. Dry weight target: <strong>&lt; 2.0 kg</strong>.</p></div></div>
+        <div class="part-card"><div class="part-num">3</div><div><h4>5 mm Coarse Debris Guard</h4><p>Angled 45° stainless grate deflects marigold flowers, plastic bags, and weeds downward so fine mesh stays clear.</p></div></div>
+        <div class="part-card"><div class="part-num">4</div><div><h4>500 µm Swappable Cartridge</h4><p>Dual-layer cassette (1 mm support + 500 µm stainless mesh) with top pull handle for tool-free swaps in <strong>&lt; 60 sec</strong>.</p></div></div>
+        <div class="part-card"><div class="part-num">5</div><div><h4>Spring-Loaded Bypass Flap</h4><p>Inspired by Suzuki's cooling safety valve—pops open automatically when clogged so rowing never feels heavy.</p></div></div>
+        <div class="part-card"><div class="part-num">6</div><div><h4>Waterproof QR Eco-Boat Badge</h4><p>Clips onto the boat canopy rail so tourists scan live catch stats and see which CSR sponsor funded the boat.</p></div></div>
+      </div>
+
+      <div class="callout-note">
+        <strong>Physical Build Placement Note:</strong> In the isometric exploded-view drawing, part <strong>(5)</strong> is shown near the rear for visual clarity—when assembling your physical prototype, mount the <strong>spring bypass flap <em>in front</em> of the filter cartridge (4)</strong> (exactly as shown in the Side Cutaway Blueprint!) so incoming water can bypass <em>before</em> hitting a clogged filter.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Simulator -->
+  <section class="section" id="simulator">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">03 • Interactive Prototype Simulator</span>
+        <h2>Test Flow, Mesh Size &amp; Drag Live</h2>
+        <p>Switch views, adjust Ganga River seasons, change filter mesh size from Seabin (<code>2 mm</code>) to Manta Trawl (<code>333 µm</code>), and watch the spring bypass protect the boat when clogging hits 65%.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="card">
+          <div class="mode-bar" role="tablist">
+            <button class="mode-btn active" data-mode="normal">Normal Filtering</button>
+            <button class="mode-btn" data-mode="bypass">Clogged → Bypass Open</button>
+            <button class="mode-btn" data-mode="lift">Flipped Up (Shallow Bank)</button>
+            <button class="mode-btn" data-mode="swap">60-Sec Cartridge Swap</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="scene" width="840" height="470"></canvas>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#ef4444"></i>PE (45%)</span>
+            <span><i class="dot" style="background:#f59e0b"></i>PP (30%)</span>
+            <span><i class="dot" style="background:#7c3aed"></i>PS (15%)</span>
+            <span><i class="dot" style="background:#64748b"></i>Other (10%)</span>
+            <span><i class="dot" style="background:#16a34a"></i>Flowers / Debris (deflected)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px;">Test Conditions</h3>
+          <div class="ctrl">
+            <label>Season at Sangam (Shukla, 2025) <span class="val" id="concLabel">275 p/L</span></label>
+            <div class="seg-row">
+              <button class="seg-btn" data-season="pre">Pre-Monsoon (185/L)</button>
+              <button class="seg-btn active" data-season="post">Post-Monsoon (275/L)</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label>Inner Filter Mesh Size <span class="val" id="meshLabel">500 µm</span></label>
+            <div class="seg-row four">
+              <button class="seg-btn" data-mesh="2000">2 mm<br><small>Seabin</small></button>
+              <button class="seg-btn" data-mesh="1000">1 mm</button>
+              <button class="seg-btn active" data-mesh="500">500 µm<br><small>Target</small></button>
+              <button class="seg-btn" data-mesh="333">333 µm<br><small>Manta</small></button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label>Boat Speed <span class="val" id="speedVal">2.0 knots (1.03 m/s)</span></label>
+            <input type="range" id="speed" min="0.8" max="4.0" step="0.1" value="2.0" />
+          </div>
+          <div class="ctrl">
+            <label>Ride Duration <span class="val" id="durVal">30 min</span></label>
+            <input type="range" id="dur" min="10" max="90" step="5" value="30" />
+          </div>
+          <div class="ctrl">
+            <label>Cartridge Clogging <span class="val" id="clogVal">15%</span></label>
+            <input type="range" id="clog" min="0" max="100" step="5" value="15" />
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="k">Water Filtered / Trip</div>
+              <div class="v" id="outWater">—</div>
+              <div class="sub" id="outLph">— L/hr</div>
+            </div>
+            <div class="metric">
+              <div class="k">Est. Microplastics Caught</div>
+              <div class="v" id="outCaught">—</div>
+              <div class="sub" id="outRetain">Illustrative retention</div>
+            </div>
+            <div class="metric">
+              <div class="k">Est. Rowing Drag Force</div>
+              <div class="v" id="outDrag">—</div>
+              <div class="sub" id="outKgf">— kgf</div>
+            </div>
+            <div class="metric">
+              <div class="k">Bypass Valve Status</div>
+              <div id="outBypass" class="status-pill ok">CLOSED (Normal)</div>
+              <div class="sub" id="outClogTip">Smooth filtering</div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:#78350f;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px 11px;margin:12px 0 0;">
+            <strong>Honesty Note:</strong> Particle counts (185 / 275 p/L) come from Shukla (2025). Flow, drag, and retention values are <strong>first-order engineering estimates</strong> (0.25 × 0.10 m submerged intake)—verify with physical tub &amp; luggage-scale tests!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Competitor Research -->
+  <section class="section alt" id="competitors">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">04 • Existing Products &amp; Benchmarks</span>
+        <h2>Deep Research on Real-World Solutions</h2>
+        <p>Click each benchmark below to inspect specs, timelines, prices, limitations—and why <strong>SangamSkim</strong> fills a real gap in Prayagraj.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-comp="suzuki">Suzuki Marine MPC</button>
+        <button class="tab-btn" data-comp="mol">MOL &amp; Miura (HQ-100)</button>
+        <button class="tab-btn" data-comp="seabin">Seabin V5</button>
+        <button class="tab-btn" data-comp="manta">Manta Trawl</button>
+      </div>
+
+      <div class="card">
+        <div class="comp-panel active" id="comp-suzuki">
+          <div class="comp-meta">
+            <span class="chip">Outboard Motor Filter</span>
+            <span class="chip teal">Part #17730-99L00 ≈ $10–$13 USD</span>
+            <span class="chip gold">34 Patents Opened Royalty-Free (Mar 2026)</span>
+          </div>
+          <h3 style="margin-top:0;">Suzuki Marine Micro-Plastic Collecting Device</h3>
+          <p>Part of the <em>Suzuki Clean Ocean Project</em>. Routes water from an outboard motor's cooling-water return hose through an inline filter—trapping microplastics while running normally, with a built-in pressure bypass valve so the engine never overheats.</p>
+          <div class="pros-cons">
+            <div class="mini-box">
+              <h4>Key Facts &amp; Strengths</h4>
+              <ul>
+                <li>Standard factory gear (mid-2022+) on 5 models: <strong>DF100C, DF115B/BG, DF140B/BG</strong> (100–140 HP).</li>
+                <li>Initially previewed in 2020 for motors 40 HP+; tested across <strong>14 countries</strong> (trapped urethane, nylon, acrylic fibers + wood chips).</li>
+                <li>In <strong>March 2026</strong>, Suzuki opened <strong>34 patents royalty-free</strong> to accelerate global adoption.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>Why It Doesn't Replace SangamSkim</h4>
+              <ul>
+                <li>Needs a <strong>large 100–140 HP Suzuki outboard</strong>—cannot fit manual wooden Sangam rowboats or small motors.</li>
+                <li>Only filters the narrow cooling-water hose stream (low sweep area).</li>
+                <li>Manual filter cleaning inside the engine cowling; no built-in QR/GPS impact tracking.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-panel" id="comp-mol">
+          <div class="comp-meta">
+            <span class="chip">Large Ship Pipe System</span>
+            <span class="chip teal">Captures ≥ 50 µm (0.05 mm)</span>
+            <span class="chip gold">ClassNK Endorsed (Nov 2023)</span>
+          </div>
+          <h3 style="margin-top:0;">MOL &amp; Miura Cyclone-Type Microplastic Collector</h3>
+          <p>Jointly built by <strong>Mitsui O.S.K. Lines</strong> and <strong>Miura Co., Ltd.</strong> Integrates into cargo ships' ballast-water and cooling seawater lines using a centrifugal cyclone separator to fling out microplastics continuously while sailing.</p>
+          <div class="pros-cons">
+            <div class="mini-box">
+              <h4>Key Facts &amp; Strengths</h4>
+              <ul>
+                <li><strong>Nov 2020 (Gen 1):</strong> Port-only ballast backwash on 5 carriers (~16,000 m³ treated).</li>
+                <li><strong>Jun–Jul 2022 (Gen 2):</strong> Continuous cyclone on car carrier <em>Emerald Ace</em>—<strong>~70× higher</strong> annual water capacity!</li>
+                <li>Sends GPS/time/polymer data to Japan's <strong>AOMI</strong> ocean microplastic database (doesn't report total kg collected).</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>Why It Doesn't Replace SangamSkim</h4>
+              <ul>
+                <li>Built for <strong>massive ocean merchant ships</strong>—far too big, heavy, and expensive for small river boats.</li>
+                <li>Focuses primarily on ocean data mapping rather than shallow urban river cleanup.</li>
+                <li><strong>What we borrow:</strong> Logging <em>water volume + GPS route + polymer data</em> instead of weight alone!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-panel" id="comp-seabin">
+          <div class="comp-meta">
+            <span class="chip">Stationary Dock Skimmer</span>
+            <span class="chip teal">25,000 L/hr • 500 W Pump</span>
+            <span class="chip gold">Est. $4,000–$5,000 USD + Labor</span>
+          </div>
+          <h3 style="margin-top:0;">Seabin V5 &amp; Pollution Index® Platform</h3>
+          <p>A floating trash skimmer fixed beside calm marinas and yacht clubs. A submerged 500 W electric pump (110V/220V, ~$3/day electricity) sucks surface water through a <strong>2 mm</strong> standard bag (optional <strong>0.5 mm</strong> microplastic filter). Device weighs 57 kg; holds up to 20 kg debris.</p>
+          <div class="pros-cons">
+            <div class="mini-box">
+              <h4>Key Facts &amp; Strengths</h4>
+              <ul>
+                <li>Evolved from hardware into a smart <strong>ESG / Data-as-a-Service</strong> model via the <strong>Pollution Index®</strong> dashboard.</li>
+                <li>Strong visual proof for local harbor corporate sponsors and STEM programs.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>Real-World Limitations</h4>
+              <ul>
+                <li><strong>Fixed in one calm spot:</strong> Struggles in storms, strong currents, and monsoon surges.</li>
+                <li><strong>Biofouling &amp; clogging:</strong> Algae, leaves, and oil block the bag; can trap tiny wildlife if neglected.</li>
+                <li><strong>Daily labor burden:</strong> Emptying/scrubbing takes so much staff time that some units end up switched off.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-panel" id="comp-manta">
+          <div class="comp-meta">
+            <span class="chip">Scientific Sampling Net</span>
+            <span class="chip teal">333 µm Mesh • Max 2–3 Knots</span>
+            <span class="chip gold">Commercial: $3,500–$5,000+ USD</span>
+          </div>
+          <h3 style="margin-top:0;">Manta Trawl (Algalita / NOAA Standard)</h3>
+          <p>The scientific gold-standard surface net towed behind research boats. Mouth ranges from <strong>30 × 15 cm</strong> to <strong>60 × 25 cm</strong> (up to 100 × 15 cm), frame/bridle ~2.5–2.85 m, net bag 1.5–3 m long. <em>(DIY outreach versions like "BabyLegs" cost ~$20–$30 USD.)</em></p>
+          <div class="pros-cons">
+            <div class="mini-box">
+              <h4>Key Facts &amp; Strengths</h4>
+              <ul>
+                <li>Proves <strong>2–3 knots (~3.7–5.5 km/h)</strong>—the exact natural speed of Sangam wooden rowboats—is ideal for surface skimming!</li>
+                <li>Standardized quantitative sampling down to <strong>0.33 mm</strong>.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>Why It Doesn't Replace SangamSkim</h4>
+              <ul>
+                <li><strong>Bow-wave clogging:</strong> Fine 333 µm mesh blocks fast in silty water, pushing plastics <em>away</em> instead of catching them.</li>
+                <li><strong>Heavy bycatch:</strong> Scoops up plankton, larvae, and algae requiring hours of microscope sorting.</li>
+                <li>Bounces out of waves and tears above 3 knots.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin:28px 0 12px;">Master Comparison Matrix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Suzuki Marine MPC</th>
+              <th>MOL &amp; Miura</th>
+              <th>Seabin V5</th>
+              <th>Manta Trawl</th>
+              <th class="highlight-col">SangamSkim v1.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Works on wooden rowboats?</strong></td><td>No (100–140 HP)</td><td>No (cargo ships)</td><td>No (fixed dock)</td><td>Hard (long tow)</td><td><strong>Yes (clip-on!)</strong></td></tr>
+            <tr><td><strong>Extra power / fuel?</strong></td><td>No</td><td>No</td><td>Yes (500 W)</td><td>No (tow drag)</td><td><strong>No (0 W passive)</strong></td></tr>
+            <tr><td><strong>Smallest particle</strong></td><td>&lt; 5 mm</td><td>50 µm (0.05 mm)</td><td>2 mm (0.5 mm opt.)</td><td>333 µm (0.33 mm)</td><td><strong>500 µm target</strong></td></tr>
+            <tr><td><strong>Moving river routes?</strong></td><td>Yes</td><td>Ocean only</td><td>No (1 dock)</td><td>Short tests</td><td><strong>Yes (daily Sangam)</strong></td></tr>
+            <tr><td><strong>Typical price</strong></td><td>In engine ($10–13 filter)</td><td>Custom ship pricing</td><td>~$4k–$5k (+ labor)</td><td>$3.5k–$5k+</td><td><strong>~$18–30 DIY / $4–8 filter</strong></td></tr>
+            <tr><td><strong>Anti-clog bypass?</strong></td><td>Yes (engine safety)</td><td>Cyclone backwash</td><td>No</td><td>No (bow wave)</td><td><strong>Yes (spring flap)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Business Plan & Marketing -->
+  <section class="section dark" id="business">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">05 • Business Plan &amp; Marketing Strategy</span>
+        <h2>Sponsored by Companies. Carried by Boatmen. Shared by Tourists.</h2>
+        <p>Inspired by <strong>Clearbot</strong> (India CSR + RaaS), <strong>Seabin</strong> (ESG dashboards), <strong>The Ocean Cleanup</strong> (Coca-Cola/Kia partnerships), and <strong>LifeStraw</strong> (quantifiable storytelling).</p>
+      </div>
+
+      <div class="view-toggle">
+        <button class="toggle-btn active" data-biz="simple">Simple View (Easy Terms)</button>
+        <button class="toggle-btn" data-biz="canvas">Full 9-Block Business Model Canvas</button>
+      </div>
+
+      <!-- Simple View -->
+      <div class="biz-view active" id="biz-simple">
+        <div class="grid-3">
+          <div class="card tri-card gold">
+            <div class="icon">🏢</div>
+            <h3>1. Big Companies Pay</h3>
+            <p>In India, qualifying companies must spend <strong>2% of net profit</strong> on CSR (Companies Act 2013, Section 135)—and Ganga cleanup explicitly counts! They pay annually to sponsor a fleet of 10–25 boats and get logo visibility + verified cleanup reports.</p>
+          </div>
+          <div class="card tri-card">
+            <div class="icon">🚣</div>
+            <h3>2. Local Boatmen Carry It</h3>
+            <p>Tourist fares at Sangam are fixed (₹60–₹150 regulated), so boatmen <strong>never pay to buy it</strong>. We mount it free and pay a small thank-you reward (or safety/canopy perks) each time they hand in a full filter at the dock kiosk.</p>
+          </div>
+          <div class="card tri-card navy">
+            <div class="icon">📱</div>
+            <h3>3. Tourists Spread the Word</h3>
+            <p>Tourists pay nothing extra. They see the canopy badge, scan a QR code, check today's live catch, and share it—giving our corporate sponsors free, authentic publicity that keeps funding flowing.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full 9-Block Canvas -->
+      <div class="biz-view" id="biz-canvas" style="color:var(--ink);">
+        <div class="canvas-9">
+          <div class="c9-box"><h4>1. Value Proposition</h4><ul><li><strong>CSR Sponsors:</strong> High-visibility moving billboards + audit-ready 2% CSR impact.</li><li><strong>Boatmen:</strong> Zero fuel/effort penalty + monthly eco-stipend + pride badge.</li><li><strong>Cities:</strong> Fleet-scale cleanup without buying dedicated vessels.</li></ul></div>
+          <div class="c9-box"><h4>2. Customer Segments</h4><ul><li><strong>Paying:</strong> Corporate CSR/ESG teams, Namami Gange / Mela Authority, UP Tourism, researchers.</li><li><strong>Hosts:</strong> Sangam Boatmen Association.</li><li><strong>Audience:</strong> Pilgrims &amp; eco-tourists.</li></ul></div>
+          <div class="c9-box"><h4>3. Channels</h4><ul><li>Direct B2B/CSR pitches &amp; Clean Ganga Fund ties.</li><li><strong>In-boat QR badge</strong> &amp; canopy branding.</li><li>Dockside swap kiosk &amp; short-form boatmen storytelling.</li></ul></div>
+          <div class="c9-box"><h4>4. Customer Relationships</h4><ul><li>Quarterly verified <strong>Pollution Index reports</strong> (particles, PE/PP/PS %, routes).</li><li>Hands-on ghat kiosk support &amp; &lt;60-sec cartridge swaps.</li></ul></div>
+          <div class="c9-box"><h4>5. Revenue Streams</h4><ul><li><strong>Annual CSR Fleet Sponsorships</strong> (primary).</li><li><strong>Data-as-a-Service</strong> (geo-tagged microplastic hotspot data).</li><li>Festival surge contracts (Magh/Kumbh Mela).</li><li>Future: recycled PE/PP/PS merchandise &amp; QR tips.</li></ul></div>
+          <div class="c9-box"><h4>6. Key Resources</h4><ul><li>Quick-release low-drag mount + 500 µm cartridges.</li><li>Dockside weighing kiosk &amp; QR dashboard.</li><li>University lab verification + boatmen network.</li></ul></div>
+          <div class="c9-box"><h4>7. Key Activities</h4><ul><li>Mounting, safety checks, &amp; shallow-bank hinge inspections.</li><li>Daily cartridge swaps, weighing &amp; rinsing.</li><li>Lab polymer checks &amp; CSR reporting.</li></ul></div>
+          <div class="c9-box"><h4>8. Key Partners</h4><ul><li>Sangam Boatmen Association.</li><li>Prayagraj Mela Authority &amp; Nagar Nigam.</li><li>Local universities / labs &amp; plastic recyclers.</li><li>Anchor CSR corporate brands.</li></ul></div>
+          <div class="c9-box"><h4>9. Cost Structure</h4><ul><li><strong>CapEx:</strong> Mounts, 2–3 cartridges/boat, dock kiosk.</li><li><strong>OpEx:</strong> Boatman stipends, kiosk staff, filter wear.</li><li><strong>Verification:</strong> Lab polymer checks &amp; QR hosting.</li></ul></div>
+        </div>
+      </div>
+
+      <!-- QR Eco-Boat Live Mockup + 3-Phase Roadmap -->
+      <div class="qr-showcase">
+        <div>
+          <h3 style="margin:0 0 12px;font-size:1.35rem;">3-Phase Go-to-Market Roadmap</h3>
+          <div class="roadmap" style="grid-template-columns:1fr;margin-top:0;">
+            <div class="card">
+              <span class="step-num">Phase 1 • Months 1–9</span>
+              <strong>10-Boat Safety Pilot</strong>
+              <p style="margin:4px 0 0;font-size:0.86rem;color:rgba(255,255,255,0.8);">Partner with 1 local university + Boatmen Association. Prove low drag, shallow-bank lift safety, and Mela Authority clearance.</p>
+            </div>
+            <div class="card">
+              <span class="step-num">Phase 2 • Years 1–2</span>
+              <strong>Sponsored Eco-Boat Subscriptions</strong>
+              <p style="margin:4px 0 0;font-size:0.86rem;color:rgba(255,255,255,0.8);">Sell annual CSR fleet packages with co-branded canopy badges, dockside swap kiosk, and quarterly verified microplastic reports.</p>
+            </div>
+            <div class="card">
+              <span class="step-num">Phase 3 • Years 3+</span>
+              <strong>Scale to India's Sacred River Cities</strong>
+              <p style="margin:4px 0 0;font-size:0.86rem;color:rgba(255,255,255,0.8);">Expand to Varanasi, Haridwar, Rishikesh, Kolkata &amp; tourist lakes (Nainital, Dal, Umiam) via Namami Gange + municipal tenders.</p>
+            </div>
+          </div>
+          <p style="margin:14px 0 0;font-size:0.84rem;color:rgba(255,255,255,0.78);">
+            <strong>Anti-Dumping Safeguard:</strong> Boatmen only receive their small eco-stipend when the full cartridge is scanned and weighed at our ghat kiosk—ensuring plastic is properly recycled instead of dumped back into the river.
+          </p>
+        </div>
+
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <small>LIVE QR ECO-BOAT PREVIEW • BOAT #14</small>
+                <h4>Sangam Route Tracker</h4>
+              </div>
+              <div class="phone-body">
+                <div class="phone-stat"><span>Water filtered today (8 rides)</span><strong id="phoneWater">—</strong></div>
+                <div class="phone-stat"><span>Est. microplastics caught</span><strong id="phoneCaught">—</strong></div>
+                <div class="phone-stat"><span>Top polymers</span><strong>PE 45% • PP 30%</strong></div>
+                <div class="phone-stat"><span>Filter status</span><strong style="color:#15803d;">Verified Clean ✓</strong></div>
+                <div class="phone-stat" style="border-bottom:none;"><span>Extra fare paid</span><strong>₹0 (Free for Riders)</strong></div>
+                <div class="phone-sponsor">Sponsored by [Your CSR Partner Logo]<br><small style="font-weight:500;">(Updates live with the Simulator above!)</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Build Guide, Validation, Pitch & Sources -->
+  <section class="section" id="build">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">06 • Build, Test &amp; Sources</span>
+        <h2>DIY Prototype Budget, Testing Plan &amp; References</h2>
+        <p>Everything a student team needs to build a physical proof-of-concept for under $30 and defend every claim in front of Conrad Challenge judges.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="card">
+          <h3 style="margin-top:0;">Test 1: Capture Rate</h3>
+          <p style="font-size:0.88rem;color:var(--muted);">Pull through a <strong>closed tub/pool</strong> (never release plastic into a real river!) with 100 colored PE/PP bits (0.5–4 mm) at ~1 m/s. Target: <strong>≥ 60–80% captured</strong>, with leaves deflecting off Stage 1.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Test 2: Drag &amp; Bypass</h3>
+          <p style="font-size:0.88rem;color:var(--muted);">Hook a <strong>$5 spring/luggage scale</strong> to the tow rope. Compare force (N) when clean vs. half-blocked vs. bypass open. Prove the Suzuki-style flap <strong>caps drag spikes</strong>.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Test 3: 60-Sec Swap</h3>
+          <p style="font-size:0.88rem;color:var(--muted);">Time a new user pulling the pin, flipping up above simulated sand, swapping the cartridge, and locking it back down. Target: <strong>&lt; 30–60 sec, zero tools</strong>.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:26px;">
+        <table>
+          <thead>
+            <tr><th>Part</th><th>Low-Cost Prototype Material</th><th>Est. Cost (USD)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Outer housing (25 × 12 × 45 cm)</td><td>4–5 mm corrugated plastic, acrylic, or recycled HDPE / PVC</td><td>$5–$8</td></tr>
+            <tr><td>Stage 1 coarse guard (5 mm)</td><td>Stainless wire rack / slotted grid, angled 45°</td><td>$2–$3</td></tr>
+            <tr><td>Stage 2 fine mesh (500 µm)</td><td>35-mesh stainless woven wire cloth (or fine nylon screen)</td><td>$4–$6</td></tr>
+            <tr><td>Cartridge frame &amp; handle</td><td>3D-printed PETG/PLA or PVC strips + silicone + pull loop</td><td>$2–$4</td></tr>
+            <tr><td>Spring bypass flap</td><td>Silicone/rubber flap + stainless hinge + light spring</td><td>$2–$3</td></tr>
+            <tr><td>Flip-up bracket &amp; padded clamp</td><td>Aluminum L-bracket, pivot bolt, wing-nut, C-clamp</td><td>$3–$6</td></tr>
+            <tr><td><strong>Total (1 working prototype)</strong></td><td><strong>Replacement cartridge target: ~$4–$8 USD (vs. Suzuki ~$10–$13)</strong></td><td><strong>~$18–$30 USD</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="script-box" style="margin-bottom:28px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="section-tag" style="color:#7ce8e0;margin:0;">30-Second Conrad Challenge Pitch Script</span>
+          <button class="btn btn-primary" id="copyScriptBtn" style="padding:7px 14px;font-size:0.8rem;">Copy Script</button>
+        </div>
+        <blockquote id="pitchScript">
+          "This is <strong>SangamSkim v1.0</strong>—a clip-on, zero-electricity microplastic collector built for wooden tourist boats that big engine filters like Suzuki's can't fit. At normal rowing speed—2 to 3 knots—water flows in the front. First, our 5 mm guard deflects flowers and bags so it won't clog like a Manta Trawl or Seabin. Second, our swappable 500-micron cartridge captures the PE, PP, and PS microplastics dominating the Sangam. Third, if silt builds up, a spring bypass flap opens automatically so rowing stays effortless. Funded by India's mandatory 2% corporate CSR budget, boatmen earn a small reward every time they swap a cartridge at the dock—turning every tourist ride into a cleaner Ganga."
+        </blockquote>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">References (APA 7th Edition) &amp; Verified Sources</h3>
+        <ol class="refs">
+          <li>Cole, M., Lindeque, P., Halsband, C., &amp; Galloway, T. S. (2011). Microplastics as contaminants in the marine environment: A review. <em>Marine Pollution Bulletin</em>, 62(12), 2588–2597. <a href="https://doi.org/10.1016/j.marpolbul.2011.09.025" target="_blank" rel="noopener">https://doi.org/10.1016/j.marpolbul.2011.09.025</a></li>
+          <li>Shukla, S. (2025). A comprehensive analysis of microplastic pollution in Sangam. In R. Singh &amp; S. K. Shukla (Eds.), <em>Ecosystem dynamics of Prayagraj</em> (ISBN 978-93-341-9162-2). Academic Publishers and Distributors. <em>(Note: Verify exact chapter page range from PDF before final submission.)</em></li>
+          <li>Singh, P. K., Singh, A., Srivastava, A. K., Chauhan, R., Basniwal, R. K., &amp; Chauhan, A. (2025). Microplastic pollution in the Ganga River: A state-of-the-art review of pathways, mechanisms, and mitigation. <em>Water Supply</em>, 25(2), 249–267. <a href="https://doi.org/10.2166/ws.2025.009" target="_blank" rel="noopener">https://doi.org/10.2166/ws.2025.009</a></li>
+          <li><strong>Industry &amp; Policy Benchmarks Referenced:</strong> Suzuki Motor Corporation (Clean Ocean Project / DF100C–DF140BG MPC &amp; March 2026 royalty-free release of 34 patents); Mitsui O.S.K. Lines &amp; Miura Co., Ltd. (HQ-100 / <em>Emerald Ace</em> / ClassNK 2023); Seabin Pty Ltd (V5 &amp; Pollution Index®); Clearbot (Open Ocean Engineering, India deployments); The Ocean Cleanup (Coca-Cola &amp; Kia partnerships); LifeStraw (<em>Follow the Liters</em>); NOAA / Algalita Manta Trawl protocol; India Companies Act 2013 (Section 135 &amp; Schedule VII, Clean Ganga Fund); CPCB outdoor bathing BOD guideline.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>SangamSkim v1.0</strong> — Hadassah &amp; Team • Conrad Challenge Student Concept<br />
+        <span>Published data cites Cole et al. (2011), Shukla (2025), and Singh et al. (2025). Simulator flow/drag values are first-order estimates pending physical tank testing.</span>
+      </div>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged engineering drawing">
+    <img id="lightboxImg" src="" alt="Enlarged view" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
