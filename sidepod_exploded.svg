@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40,0 H0 V40" fill="none" stroke="rgba(6,78,59,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="920" height="600" fill="#fbfdfc"/>
+  <rect width="920" height="600" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="40" y="42" font-size="16" font-weight="700" fill="#042f1e">SangamSkim v2.0 — Exploded Parts (Side-Mount)</text>
+  <text x="40" y="62" font-size="11.5" fill="#527060">Six modular parts. Only the mount (1) changed from v1.0 — the filter stack (2–5) is identical, so capture performance is unchanged.</text>
+  <text x="40" y="79" font-size="10.5" fill="#527060">Assembly note: mount the bypass flap (5) in front of the cartridge (4) along the flow path so water bypasses a clogged filter.</text>
+
+  <!-- Exploded alignment axis -->
+  <path d="M170,110 L824,500" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7,6" fill="none"/>
+
+  <!-- Part 1: Gunwale rail clamp & lift pin -->
+  <g>
+    <rect x="130" y="92" width="80" height="54" rx="8" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <path d="M130,110 H176 M130,128 H176" stroke="#334155" stroke-width="1.6"/>
+    <circle cx="196" cy="150" r="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+    <path d="M176,146 H190" stroke="#334155" stroke-width="2.4"/>
+    <text x="240" y="106" font-size="12" font-weight="700" fill="#042f1e">1 • Gunwale Rail Clamp &amp; Lift Pin</text>
+    <text x="240" y="123" font-size="10" fill="#527060">Padded jaws grip the canopy / gunwale rail — no drilling.</text>
+    <text x="240" y="137" font-size="10" fill="#527060">Single pin lifts the whole pod clear of the water.</text>
+  </g>
+
+  <!-- Part 2: Hydrodynamic pod shell -->
+  <g>
+    <rect x="266" y="164" width="130" height="62" rx="12" fill="rgba(246,251,248,0.95)" stroke="#1e293b" stroke-width="2.5"/>
+    <rect x="266" y="182" width="12" height="30" rx="3" fill="#0f172a" opacity="0.7"/>
+    <path d="M396,176 L420,190 L420,210 L396,224 Z" fill="rgba(246,251,248,0.9)" stroke="#1e293b" stroke-width="2"/>
+    <text x="440" y="186" font-size="12" font-weight="700" fill="#042f1e">2 • Hydrodynamic Pod Shell</text>
+    <text x="440" y="203" font-size="10" fill="#527060">Recycled HDPE — 25 × 12 cm intake, 45 cm tapered</text>
+    <text x="440" y="217" font-size="10" fill="#527060">diffuser, dry mass &lt; 2.0 kg.</text>
+  </g>
+
+  <!-- Part 3: 5 mm coarse guard -->
+  <g>
+    <path d="M452,252 L508,242 L518,292 L462,302 Z" fill="rgba(71,85,105,0.08)" stroke="#475569" stroke-width="2.5"/>
+    <path d="M462,258 L512,249 M467,270 L516,261 M472,282 L520,273" stroke="#475569" stroke-width="1.4"/>
+    <path d="M466,250 L476,300 M482,247 L492,297 M498,244 L508,294" stroke="#475569" stroke-width="1.4"/>
+    <text x="548" y="266" font-size="12" font-weight="700" fill="#042f1e">3 • 5 mm Coarse Guard</text>
+    <text x="548" y="283" font-size="10" fill="#527060">Stainless, angled 45° — now sends flowers, bags</text>
+    <text x="548" y="297" font-size="10" fill="#527060">and offerings outboard, away from the hull.</text>
+  </g>
+
+  <!-- Part 4: 500 µm slide-out cartridge -->
+  <g>
+    <rect x="592" y="312" width="64" height="84" rx="6" fill="rgba(22,163,74,0.18)" stroke="#15803d" stroke-width="2.5"/>
+    <path d="M598,320 H650 M598,330 H650 M598,340 H650 M598,350 H650 M598,360 H650 M598,370 H650 M598,380 H650 M598,390 H650" stroke="rgba(15,23,42,0.4)" stroke-width="1"/>
+    <path d="M600,318 V392 M612,318 V392 M624,318 V392 M636,318 V392 M648,318 V392" stroke="rgba(15,23,42,0.4)" stroke-width="1"/>
+    <path d="M610,312 A14,14 0 0 1 638,312" fill="none" stroke="#166534" stroke-width="3.4"/>
+    <text x="680" y="340" font-size="12" font-weight="700" fill="#042f1e">4 • 500 µm Slide-Out Cartridge</text>
+    <text x="680" y="357" font-size="10" fill="#527060">1 mm support + stainless mesh — pull handle,</text>
+    <text x="680" y="371" font-size="10" fill="#527060">slides out in &lt; 60 s, zero tools.</text>
+  </g>
+
+  <!-- Part 5: Spring bypass flap -->
+  <g>
+    <path d="M712,410 L800,404" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+    <path d="M724,404 l6,-9 l6,9 l6,-9 l6,9" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="712" cy="410" r="4.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+    <text x="688" y="452" font-size="12" font-weight="700" fill="#042f1e">5 • Spring Bypass Flap</text>
+    <text x="688" y="469" font-size="10" fill="#527060">Auto-opens when clogged — caps</text>
+    <text x="688" y="483" font-size="10" fill="#527060">rowing drag (Suzuki-style relief).</text>
+  </g>
+
+  <!-- Part 6: QR Eco-Boat badge -->
+  <g>
+    <rect x="800" y="500" width="48" height="48" rx="7" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <rect x="808" y="508" width="10" height="10" fill="#042f1e"/>
+    <rect x="824" y="508" width="10" height="10" fill="#042f1e"/>
+    <rect x="808" y="524" width="10" height="10" fill="#042f1e"/>
+    <rect x="828" y="528" width="7" height="7" fill="#15803d"/>
+    <text x="824" y="572" font-size="12" font-weight="700" fill="#042f1e" text-anchor="middle">6 • QR Eco-Boat Badge</text>
+    <text x="824" y="589" font-size="10" fill="#527060" text-anchor="middle">Canopy-rail clip, live catch stats</text>
+  </g>
+</svg>
